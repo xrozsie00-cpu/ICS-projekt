@@ -366,3 +366,4 @@ FodyWeavers.xsd
 # IDE files
 .idea/
 *.user
+**/.idea/
