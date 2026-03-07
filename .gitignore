@@ -367,3 +367,8 @@ FodyWeavers.xsd
 .idea/
 *.user
 **/.idea/
+
+# SQLite databáze
+*.db
+*.db-shm
+*.db-wal
