@@ -1,4 +1,7 @@
+using System;
+using System.Linq;
 using Microsoft.EntityFrameworkCore;
+using Xunit;
 using Xunit.Abstractions;
 using GameLauncher.DAL.Entities;
 
@@ -82,23 +85,46 @@ public class DbContextGameTitleTests : DbContextTestsBase
             var libraryB = new LibraryEntity { Id = libB, Name = "B", UserId = userB, Owner = user2 };
             var game = new GameTitleEntity { Id = gameId, Name = "SharedGame" };
 
-            libraryA.Games.Add(game);
-            libraryB.Games.Add(game);
-            game.Libraries.Add(libraryA);
-            game.Libraries.Add(libraryB);
+            var linkA = new LibraryGameTitleEntity
+            {
+                Id = Guid.NewGuid(),
+                LibraryId = libA,
+                GameTitleId = gameId,
+                Library = libraryA,
+                GameTitle = game
+            };
+
+            var linkB = new LibraryGameTitleEntity
+            {
+                Id = Guid.NewGuid(),
+                LibraryId = libB,
+                GameTitleId = gameId,
+                Library = libraryB,
+                GameTitle = game
+            };
+
+            libraryA.LibraryGameTitles.Add(linkA);
+            libraryB.LibraryGameTitles.Add(linkB);
+            game.LibraryGameTitles.Add(linkA);
+            game.LibraryGameTitles.Add(linkB);
 
             dbx.Users.AddRange(user1, user2);
             dbx.Libraries.AddRange(libraryA, libraryB);
             dbx.GameTitles.Add(game);
+            dbx.AddRange(linkA, linkB);
             await dbx.SaveChangesAsync();
         }
 
         await using (var verify = CreateContext())
         {
-            var game = await verify.GameTitles.Include(g => g.Libraries).SingleAsync(g => g.Id == gameId);
-            Assert.Equal(2, game.Libraries.Count);
-            Assert.Contains(game.Libraries, l => l.Name == "A");
-            Assert.Contains(game.Libraries, l => l.Name == "B");
+            var game = await verify.GameTitles
+                .Include(g => g.LibraryGameTitles)
+                    .ThenInclude(lg => lg.Library)
+                .SingleAsync(g => g.Id == gameId);
+
+            Assert.Equal(2, game.LibraryGameTitles.Count);
+            Assert.Contains(game.LibraryGameTitles, j => j.Library != null && j.Library!.Name == "A");
+            Assert.Contains(game.LibraryGameTitles, j => j.Library != null && j.Library!.Name == "B");
         }
     }
 
