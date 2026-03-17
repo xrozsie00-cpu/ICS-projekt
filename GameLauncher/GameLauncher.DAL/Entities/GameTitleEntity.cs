@@ -13,6 +13,5 @@ public record GameTitleEntity
 
     public Guid? StudioId { get; set; }
     public StudioEntity? Studio { get; set; }
-
-    public ICollection<LibraryEntity> Libraries { get; set; } = new List<LibraryEntity>();
+    public ICollection<LibraryGameTitleEntity> LibraryGameTitles { get; set; } = new List<LibraryGameTitleEntity>();
 }

@@ -12,6 +12,6 @@ public record LibraryEntity
     public Guid UserId { get; set; }
     public UserEntity? Owner { get; set; }
 
-    // Vazba M:N - Knihovna obsahuje mnoho her
-    public ICollection<GameTitleEntity> Games { get; set; } = new List<GameTitleEntity>();
+    // Vazba M:N - Knihovna obsahuje mnoho her (přes spojovací entitu)
+    public ICollection<LibraryGameTitleEntity> LibraryGameTitles { get; set; } = new List<LibraryGameTitleEntity>();
 }

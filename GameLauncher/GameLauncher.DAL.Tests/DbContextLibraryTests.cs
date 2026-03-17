@@ -47,11 +47,12 @@ public class DbContextLibraryTests : DbContextTestsBase
             var lib = new LibraryEntity { Id = libId, Name = "L", UserId = userId, Owner = user };
             var game1 = new GameTitleEntity { Id = g1, Name = "G1" };
             var game2 = new GameTitleEntity { Id = g2, Name = "G2" };
-
-            lib.Games.Add(game1);
-            lib.Games.Add(game2);
-            game1.Libraries.Add(lib);
-            game2.Libraries.Add(lib);
+            var link1 = new LibraryGameTitleEntity { Library = lib, GameTitle = game1, LibraryId = libId, GameTitleId = g1 };
+            var link2 = new LibraryGameTitleEntity { Library = lib, GameTitle = game2, LibraryId = libId, GameTitleId = g2 };
+            lib.LibraryGameTitles.Add(link1);
+            lib.LibraryGameTitles.Add(link2);
+            game1.LibraryGameTitles.Add(link1);
+            game2.LibraryGameTitles.Add(link2);
             user.Libraries.Add(lib);
 
             dbx.Users.Add(user);
@@ -63,15 +64,15 @@ public class DbContextLibraryTests : DbContextTestsBase
         await using (var verify = CreateContext())
         {
             var lib = await verify.Libraries
-                .Include(l => l.Games)
+                .Include(l => l.LibraryGameTitles).ThenInclude(lgt => lgt.GameTitle)
                 .Include(l => l.Owner)
                 .SingleAsync(l => l.Id == libId);
 
             Assert.Equal("L", lib.Name);
             Assert.NotNull(lib.Owner);
-            Assert.Equal(2, lib.Games.Count);
-            Assert.Contains(lib.Games, g => g.Name == "G1");
-            Assert.Contains(lib.Games, g => g.Name == "G2");
+            Assert.Equal(2, lib.LibraryGameTitles.Count);
+            Assert.Contains(lib.LibraryGameTitles, lg => lg.GameTitle.Name == "G1");
+            Assert.Contains(lib.LibraryGameTitles, lg => lg.GameTitle.Name == "G2");
         }
     }
 
@@ -92,10 +93,12 @@ public class DbContextLibraryTests : DbContextTestsBase
             var libraryB = new LibraryEntity { Id = libB, Name = "B", UserId = userB, Owner = user2 };
             var game = new GameTitleEntity { Id = gameId, Name = "SharedGame" };
 
-            libraryA.Games.Add(game);
-            libraryB.Games.Add(game);
-            game.Libraries.Add(libraryA);
-            game.Libraries.Add(libraryB);
+            var linkA = new LibraryGameTitleEntity { Library = libraryA, GameTitle = game, LibraryId = libA, GameTitleId = gameId };
+            var linkB = new LibraryGameTitleEntity { Library = libraryB, GameTitle = game, LibraryId = libB, GameTitleId = gameId };
+            libraryA.LibraryGameTitles.Add(linkA);
+            libraryB.LibraryGameTitles.Add(linkB);
+            game.LibraryGameTitles.Add(linkA);
+            game.LibraryGameTitles.Add(linkB);
 
             dbx.Users.AddRange(user1, user2);
             dbx.Libraries.AddRange(libraryA, libraryB);
@@ -105,10 +108,10 @@ public class DbContextLibraryTests : DbContextTestsBase
 
         await using (var verify = CreateContext())
         {
-            var game = await verify.GameTitles.Include(g => g.Libraries).SingleAsync(g => g.Id == gameId);
-            Assert.Equal(2, game.Libraries.Count);
-            Assert.Contains(game.Libraries, l => l.Name == "A");
-            Assert.Contains(game.Libraries, l => l.Name == "B");
+            var game = await verify.GameTitles.Include(g => g.LibraryGameTitles).ThenInclude(lgt => lgt.Library).SingleAsync(g => g.Id == gameId);
+            Assert.Equal(2, game.LibraryGameTitles.Count);
+            Assert.Contains(game.LibraryGameTitles, l => l.Library.Name == "A");
+            Assert.Contains(game.LibraryGameTitles, l => l.Library.Name == "B");
         }
     }
 
@@ -153,9 +156,9 @@ public class DbContextLibraryTests : DbContextTestsBase
             var user = new UserEntity { Id = userId, Username = "owner", Email = "o@example.com" };
             var lib = new LibraryEntity { Id = libId, Name = "LibX", UserId = userId, Owner = user };
             var game = new GameTitleEntity { Id = gameId, Name = "GameToKeep" };
-
-            lib.Games.Add(game);
-            game.Libraries.Add(lib);
+            var link = new LibraryGameTitleEntity { Library = lib, GameTitle = game, LibraryId = libId, GameTitleId = gameId };
+            lib.LibraryGameTitles.Add(link);
+            game.LibraryGameTitles.Add(link);
             dbx.Users.Add(user);
             dbx.Libraries.Add(lib);
             dbx.GameTitles.Add(game);
@@ -164,7 +167,7 @@ public class DbContextLibraryTests : DbContextTestsBase
 
         await using (var dbx = CreateContext())
         {
-            var lib = await dbx.Libraries.Include(l => l.Games).SingleAsync(l => l.Id == libId);
+            var lib = await dbx.Libraries.Include(l => l.LibraryGameTitles).ThenInclude(lgt => lgt.GameTitle).SingleAsync(l => l.Id == libId);
             dbx.Libraries.Remove(lib);
             await dbx.SaveChangesAsync();
         }
@@ -190,9 +193,9 @@ public class DbContextLibraryTests : DbContextTestsBase
             var user = new UserEntity { Id = userId, Username = "u", Email = "u@example.com" };
             var lib = new LibraryEntity { Id = libId, Name = "L", UserId = userId, Owner = user };
             var game = new GameTitleEntity { Id = gameId, Name = "G" };
-
-            lib.Games.Add(game);
-            game.Libraries.Add(lib);
+            var link = new LibraryGameTitleEntity { Library = lib, GameTitle = game, LibraryId = libId, GameTitleId = gameId };
+            lib.LibraryGameTitles.Add(link);
+            game.LibraryGameTitles.Add(link);
             dbx.Users.Add(user);
             dbx.Libraries.Add(lib);
             dbx.GameTitles.Add(game);
@@ -201,16 +204,18 @@ public class DbContextLibraryTests : DbContextTestsBase
 
         await using (var dbx = CreateContext())
         {
-            var lib = await dbx.Libraries.Include(l => l.Games).SingleAsync(l => l.Id == libId);
-            var game = lib.Games.First();
-            lib.Games.Remove(game);
+            var lib = await dbx.Libraries.Include(l => l.LibraryGameTitles).ThenInclude(lgt => lgt.GameTitle).SingleAsync(l => l.Id == libId);
+            var link = lib.LibraryGameTitles.First();
+            // remove join entity from both sides
+            lib.LibraryGameTitles.Remove(link);
+            link.GameTitle.LibraryGameTitles.Remove(link);
             await dbx.SaveChangesAsync();
         }
 
         await using (var verify = CreateContext())
         {
-            var lib = await verify.Libraries.Include(l => l.Games).SingleAsync(l => l.Id == libId);
-            Assert.Empty(lib.Games);
+            var lib = await verify.Libraries.Include(l => l.LibraryGameTitles).ThenInclude(lgt => lgt.GameTitle).SingleAsync(l => l.Id == libId);
+            Assert.Empty(lib.LibraryGameTitles);
         }
     }
 }
