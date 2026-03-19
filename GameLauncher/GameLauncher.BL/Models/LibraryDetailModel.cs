@@ -2,10 +2,9 @@ namespace GameLauncher.BL.Models;
 
 public class LibraryDetailModel
 {
-    public Guid Id { get; init; }
-    public required string Name { get; init; }
-    public Guid UserId { get; init; }
+    public Guid Id { get; set; }
+    public required string Name { get; set; }
+    public Guid UserId { get; set; }
     
-    // Seznam her v knihovně 
-    public List<GameTitleListModel> Games { get; init; } = new();
+    public List<GameTitleListModel> Games { get; set; } = new();
 }

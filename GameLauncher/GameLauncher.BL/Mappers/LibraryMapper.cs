@@ -14,7 +14,6 @@ public class LibraryMapper
             Id = entity.Id,
             Name = entity.Name,
             UserId = entity.UserId,
-            // Mapování kolekce her přes spojovací entitu LibraryGameTitle
             Games = entity.LibraryGameTitles
                 .Select(lgt => _gameTitleMapper.MapToListModel(lgt.GameTitle))
                 .ToList()

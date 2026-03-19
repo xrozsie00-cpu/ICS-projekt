@@ -4,7 +4,6 @@ namespace GameLauncher.BL.Mappers;
 
 public class GameTitleMapper
 {
-    // Převod na ListModel 
     public GameTitleListModel MapToListModel(GameTitleEntity entity)
     {
         return new GameTitleListModel
@@ -16,7 +15,6 @@ public class GameTitleMapper
         };
     }
 
-    // Převod na DetailModel 
     public GameTitleDetailModel MapToDetailModel(GameTitleEntity entity)
     {
         return new GameTitleDetailModel
@@ -27,8 +25,7 @@ public class GameTitleMapper
             PegiRating = entity.PegiRating,
             Category = entity.Category,
             StudioId = entity.StudioId,
-            // Tady mapper vytáhne název studia, pokud je v entitě načtené
-            StudioName = entity.Studio?.Name 
+            StudioName = entity.Studio?.Name
         };
     }
 }
