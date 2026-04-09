@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameLauncher.DAL", "GameLau
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameLauncher.DAL.Tests", "GameLauncher.DAL.Tests\GameLauncher.DAL.Tests.csproj", "{B061708B-FB23-435A-BF74-F90B50BBBEFC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameLauncher.BL", "GameLauncher.BL\GameLauncher.BL.csproj", "{603B5821-E6B1-4B27-B0D4-8628FDFE3C6F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{B061708B-FB23-435A-BF74-F90B50BBBEFC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B061708B-FB23-435A-BF74-F90B50BBBEFC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B061708B-FB23-435A-BF74-F90B50BBBEFC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{603B5821-E6B1-4B27-B0D4-8628FDFE3C6F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{603B5821-E6B1-4B27-B0D4-8628FDFE3C6F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{603B5821-E6B1-4B27-B0D4-8628FDFE3C6F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{603B5821-E6B1-4B27-B0D4-8628FDFE3C6F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

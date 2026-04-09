@@ -9,7 +9,6 @@ public class GameLauncherDbContextFactory : IDesignTimeDbContextFactory<GameLaun
     {
         var optionsBuilder = new DbContextOptionsBuilder<GameLauncherDbContext>();
         
-        // Pouzij SQLite a db pojmenuj GameLauncher.db"
         optionsBuilder.UseSqlite("Data Source=GameLauncher.db");
 
         return new GameLauncherDbContext(optionsBuilder.Options);
