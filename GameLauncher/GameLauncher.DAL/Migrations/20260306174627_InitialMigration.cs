@@ -67,47 +67,48 @@ namespace GameLauncher.DAL.Migrations
                 {
                     Id = table.Column<Guid>(type: "TEXT", nullable: false),
                     Name = table.Column<string>(type: "TEXT", nullable: false),
-                    UserId = table.Column<Guid>(type: "TEXT", nullable: false),
-                    OwnerId = table.Column<Guid>(type: "TEXT", nullable: true)
+                    UserId = table.Column<Guid>(type: "TEXT", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Libraries", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Libraries_Users_OwnerId",
-                        column: x => x.OwnerId,
+                        name: "FK_Libraries_Users_UserId",
+                        column: x => x.UserId,
                         principalTable: "Users",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "GameTitleEntityLibraryEntity",
+                name: "LibraryGameTitles",
                 columns: table => new
                 {
-                    GamesId = table.Column<Guid>(type: "TEXT", nullable: false),
-                    LibrariesId = table.Column<Guid>(type: "TEXT", nullable: false)
+                    Id = table.Column<Guid>(type: "TEXT", nullable: false),
+                    LibraryId = table.Column<Guid>(type: "TEXT", nullable: false),
+                    GameTitleId = table.Column<Guid>(type: "TEXT", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_GameTitleEntityLibraryEntity", x => new { x.GamesId, x.LibrariesId });
+                    table.PrimaryKey("PK_LibraryGameTitles", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_GameTitleEntityLibraryEntity_GameTitles_GamesId",
-                        column: x => x.GamesId,
+                        name: "FK_LibraryGameTitles_GameTitles_GameTitleId",
+                        column: x => x.GameTitleId,
                         principalTable: "GameTitles",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_GameTitleEntityLibraryEntity_Libraries_LibrariesId",
-                        column: x => x.LibrariesId,
+                        name: "FK_LibraryGameTitles_Libraries_LibraryId",
+                        column: x => x.LibraryId,
                         principalTable: "Libraries",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_GameTitleEntityLibraryEntity_LibrariesId",
-                table: "GameTitleEntityLibraryEntity",
-                column: "LibrariesId");
+                name: "IX_Libraries_UserId",
+                table: "Libraries",
+                column: "UserId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_GameTitles_StudioId",
@@ -115,16 +116,22 @@ namespace GameLauncher.DAL.Migrations
                 column: "StudioId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Libraries_OwnerId",
-                table: "Libraries",
-                column: "OwnerId");
+                name: "IX_LibraryGameTitles_GameTitleId",
+                table: "LibraryGameTitles",
+                column: "GameTitleId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_LibraryGameTitles_LibraryId_GameTitleId",
+                table: "LibraryGameTitles",
+                columns: new[] { "LibraryId", "GameTitleId" },
+                unique: true);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "GameTitleEntityLibraryEntity");
+                name: "LibraryGameTitles");
 
             migrationBuilder.DropTable(
                 name: "GameTitles");

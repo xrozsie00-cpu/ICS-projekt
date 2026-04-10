@@ -6,8 +6,18 @@ namespace GameLauncher.BL.Mappers;
 
 public class StudioMapper
 {
-    // Potřebujeme mapper her pro prevod her v kolekci
     private readonly GameTitleMapper _gameTitleMapper = new();
+
+    public StudioEntity MapToEntity(StudioDetailModel model)
+    {
+        return new StudioEntity
+        {
+            Id = model.Id == Guid.Empty ? Guid.NewGuid() : model.Id,
+            Name = model.Name,
+            Description = model.Description,
+            Country = model.Country
+        };
+    }
 
     public StudioListModel MapToListModel(StudioEntity entity)
     {
@@ -26,7 +36,6 @@ public class StudioMapper
             Name = entity.Name,
             Description = entity.Description,
             Country = entity.Country,
-            // Projdeme hry od studia a převedeme je na ListModely
             Games = entity.Games.Select(g => _gameTitleMapper.MapToListModel(g)).ToList()
         };
     }

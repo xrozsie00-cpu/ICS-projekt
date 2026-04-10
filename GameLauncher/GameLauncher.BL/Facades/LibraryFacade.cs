@@ -30,4 +30,23 @@ public class LibraryFacade
         var entity = _repository.Get().FirstOrDefault(e => e.Id == id);
         return entity == null ? null : _mapper.MapToDetailModel(entity);
     }
+
+    public LibraryDetailModel Create(LibraryDetailModel model)
+    {
+        var entity = _mapper.MapToEntity(model);
+        _repository.Insert(entity);
+        return GetLibraryDetail(entity.Id)!;
+    }
+
+    public LibraryDetailModel Update(LibraryDetailModel model)
+    {
+        var entity = _mapper.MapToEntity(model);
+        _repository.Update(entity);
+        return GetLibraryDetail(entity.Id)!;
+    }
+
+    public void Delete(Guid id)
+    {
+        _repository.Delete(id);
+    }
 }

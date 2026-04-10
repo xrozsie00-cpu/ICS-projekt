@@ -59,17 +59,36 @@ namespace GameLauncher.DAL.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid?>("OwnerId")
-                        .HasColumnType("TEXT");
-
                     b.Property<Guid>("UserId")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("OwnerId");
+                    b.HasIndex("UserId");
 
                     b.ToTable("Libraries");
+                });
+
+            modelBuilder.Entity("GameLauncher.DAL.Entities.LibraryGameTitleEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("GameTitleId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LibraryId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameTitleId");
+
+                    b.HasIndex("LibraryId", "GameTitleId")
+                        .IsUnique();
+
+                    b.ToTable("LibraryGameTitles");
                 });
 
             modelBuilder.Entity("GameLauncher.DAL.Entities.StudioEntity", b =>
@@ -118,26 +137,12 @@ namespace GameLauncher.DAL.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("GameTitleEntityLibraryEntity", b =>
-                {
-                    b.Property<Guid>("GamesId")
-                        .HasColumnType("TEXT");
-
-                    b.Property<Guid>("LibrariesId")
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("GamesId", "LibrariesId");
-
-                    b.HasIndex("LibrariesId");
-
-                    b.ToTable("GameTitleEntityLibraryEntity");
-                });
-
             modelBuilder.Entity("GameLauncher.DAL.Entities.GameTitleEntity", b =>
                 {
                     b.HasOne("GameLauncher.DAL.Entities.StudioEntity", "Studio")
                         .WithMany("Games")
-                        .HasForeignKey("StudioId");
+                        .HasForeignKey("StudioId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Studio");
                 });
@@ -146,29 +151,45 @@ namespace GameLauncher.DAL.Migrations
                 {
                     b.HasOne("GameLauncher.DAL.Entities.UserEntity", "Owner")
                         .WithMany("Libraries")
-                        .HasForeignKey("OwnerId");
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Owner");
                 });
 
-            modelBuilder.Entity("GameTitleEntityLibraryEntity", b =>
+            modelBuilder.Entity("GameLauncher.DAL.Entities.LibraryGameTitleEntity", b =>
                 {
-                    b.HasOne("GameLauncher.DAL.Entities.GameTitleEntity", null)
-                        .WithMany()
-                        .HasForeignKey("GamesId")
+                    b.HasOne("GameLauncher.DAL.Entities.GameTitleEntity", "GameTitle")
+                        .WithMany("LibraryGameTitles")
+                        .HasForeignKey("GameTitleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("GameLauncher.DAL.Entities.LibraryEntity", null)
-                        .WithMany()
-                        .HasForeignKey("LibrariesId")
+                    b.HasOne("GameLauncher.DAL.Entities.LibraryEntity", "Library")
+                        .WithMany("LibraryGameTitles")
+                        .HasForeignKey("LibraryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("GameTitle");
+
+                    b.Navigation("Library");
                 });
 
             modelBuilder.Entity("GameLauncher.DAL.Entities.StudioEntity", b =>
                 {
                     b.Navigation("Games");
+                });
+
+            modelBuilder.Entity("GameLauncher.DAL.Entities.GameTitleEntity", b =>
+                {
+                    b.Navigation("LibraryGameTitles");
+                });
+
+            modelBuilder.Entity("GameLauncher.DAL.Entities.LibraryEntity", b =>
+                {
+                    b.Navigation("LibraryGameTitles");
                 });
 
             modelBuilder.Entity("GameLauncher.DAL.Entities.UserEntity", b =>
