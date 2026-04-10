@@ -6,8 +6,17 @@ namespace GameLauncher.BL.Mappers;
 
 public class LibraryMapper
 {
-    // Mapper knihovny si volá na pomoc mapper her, aby uměl převést i ten seznam uvnitř
     private readonly GameTitleMapper _gameTitleMapper = new();
+
+    public LibraryEntity MapToEntity(LibraryDetailModel model)
+    {
+        return new LibraryEntity
+        {
+            Id = model.Id == Guid.Empty ? Guid.NewGuid() : model.Id,
+            Name = model.Name,
+            UserId = model.UserId
+        };
+    }
 
     public LibraryListModel MapToListModel(LibraryEntity entity)
     {
@@ -25,9 +34,7 @@ public class LibraryMapper
             Id = entity.Id,
             Name = entity.Name,
             UserId = entity.UserId,
-            UserName = entity.Owner?.Username, 
-            
-            // Tady projdeme všechny hry z DB entity a přesuneme je do malých ListModelů
+            UserName = entity.Owner?.Username,
             Games = entity.LibraryGameTitles
                 .Select(lgt => _gameTitleMapper.MapToListModel(lgt.GameTitle!))
                 .ToList()

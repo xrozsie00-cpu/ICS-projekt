@@ -6,8 +6,19 @@ namespace GameLauncher.BL.Mappers;
 
 public class UserMapper
 {
-    
     private readonly LibraryMapper _libraryMapper = new();
+
+    public UserEntity MapToEntity(UserDetailModel model)
+    {
+        return new UserEntity
+        {
+            Id = model.Id == Guid.Empty ? Guid.NewGuid() : model.Id,
+            FirstName = model.FirstName,
+            LastName = model.LastName,
+            Username = model.Username,
+            Email = model.Email
+        };
+    }
 
     public UserListModel MapToListModel(UserEntity entity)
     {
@@ -27,7 +38,6 @@ public class UserMapper
             LastName = entity.LastName,
             Username = entity.Username,
             Email = entity.Email,
-            // Převod entit knihoven na jednoduché ListModely
             Libraries = entity.Libraries.Select(l => _libraryMapper.MapToListModel(l)).ToList()
         };
     }

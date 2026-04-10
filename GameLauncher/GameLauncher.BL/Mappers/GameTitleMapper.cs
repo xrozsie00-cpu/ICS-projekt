@@ -5,6 +5,19 @@ namespace GameLauncher.BL.Mappers;
 
 public class GameTitleMapper
 {
+    public GameTitleEntity MapToEntity(GameTitleDetailModel model)
+    {
+        return new GameTitleEntity
+        {
+            Id = model.Id == Guid.Empty ? Guid.NewGuid() : model.Id,
+            Name = model.Name,
+            Description = model.Description,
+            PegiRating = model.PegiRating,
+            Category = model.Category,
+            StudioId = model.StudioId
+        };
+    }
+
     public GameTitleListModel MapToListModel(GameTitleEntity entity)
     {
         return new GameTitleListModel
