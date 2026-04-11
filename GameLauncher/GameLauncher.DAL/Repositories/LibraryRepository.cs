@@ -16,6 +16,7 @@ public class LibraryRepository : Repository<LibraryEntity>
             .AsNoTracking()
             .Include(library => library.Owner)
             .Include(library => library.LibraryGameTitles)
-            .ThenInclude(link => link.GameTitle);
+            .ThenInclude(link => link.GameTitle)
+            .ThenInclude(game => game.Studio);
     }
 }
