@@ -1,6 +1,6 @@
 using GameLauncher.DAL.Entities;
 using GameLauncher.BL.Models;
-using System.Linq; // Důležité pro práci s kolekcemi
+using System.Linq; // Needed for collection projections
 
 namespace GameLauncher.BL.Mappers;
 

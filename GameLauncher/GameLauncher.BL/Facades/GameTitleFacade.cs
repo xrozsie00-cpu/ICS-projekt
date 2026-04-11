@@ -2,6 +2,7 @@ using GameLauncher.DAL.Entities;
 using GameLauncher.DAL.Repositories;
 using GameLauncher.BL.Models;
 using GameLauncher.BL.Mappers;
+using Microsoft.EntityFrameworkCore;
 
 namespace GameLauncher.BL.Facades;
 
@@ -17,9 +18,52 @@ public class GameTitleFacade
     }
 
     public List<GameTitleListModel> GetGameList()
+        => GetGameList(new GameTitleListQueryModel());
+
+    public List<GameTitleListModel> GetGameList(GameTitleListQueryModel queryModel)
     {
-        return _repository.Get()
-            .Select(entity => _mapper.MapToListModel(entity))
+        var query = _repository.Get();
+
+        if (!string.IsNullOrWhiteSpace(queryModel.SearchText))
+        {
+            var pattern = $"%{queryModel.SearchText.Trim()}%";
+            query = query.Where(entity =>
+                EF.Functions.Like(entity.Name, pattern) ||
+                (entity.Description != null && EF.Functions.Like(entity.Description, pattern)) ||
+                (entity.Category != null && EF.Functions.Like(entity.Category, pattern)) ||
+                (entity.Studio != null && EF.Functions.Like(entity.Studio.Name, pattern)));
+        }
+
+        if (!string.IsNullOrWhiteSpace(queryModel.Category))
+        {
+            query = query.Where(entity => entity.Category == queryModel.Category);
+        }
+
+        if (queryModel.StudioId.HasValue)
+        {
+            query = query.Where(entity => entity.StudioId == queryModel.StudioId);
+        }
+
+        if (queryModel.MinPegiRating.HasValue)
+        {
+            query = query.Where(entity => entity.PegiRating >= queryModel.MinPegiRating.Value);
+        }
+
+        if (queryModel.MaxPegiRating.HasValue)
+        {
+            query = query.Where(entity => entity.PegiRating <= queryModel.MaxPegiRating.Value);
+        }
+
+        query = ApplySorting(query, queryModel);
+
+        return query
+            .Select(entity => new GameTitleListModel
+            {
+                Id = entity.Id,
+                Name = entity.Name,
+                Category = entity.Category,
+                StudioName = entity.Studio != null ? entity.Studio.Name : null
+            })
             .ToList();
     }
 
@@ -46,5 +90,31 @@ public class GameTitleFacade
     public void Delete(Guid id)
     {
         _repository.Delete(id);
+    }
+
+    private static IQueryable<GameTitleEntity> ApplySorting(
+        IQueryable<GameTitleEntity> query,
+        GameTitleListQueryModel queryModel)
+    {
+        var sortBy = string.IsNullOrWhiteSpace(queryModel.SortBy)
+            ? "name"
+            : queryModel.SortBy.Trim().ToLowerInvariant();
+        var isDescending = queryModel.SortDirection == SortDirection.Descending;
+
+        return sortBy switch
+        {
+            "category" => isDescending
+                ? query.OrderByDescending(entity => entity.Category).ThenBy(entity => entity.Name)
+                : query.OrderBy(entity => entity.Category).ThenBy(entity => entity.Name),
+            "pegi" or "pegirating" => isDescending
+                ? query.OrderByDescending(entity => entity.PegiRating).ThenBy(entity => entity.Name)
+                : query.OrderBy(entity => entity.PegiRating).ThenBy(entity => entity.Name),
+            "studio" or "studioname" => isDescending
+                ? query.OrderByDescending(entity => entity.Studio != null ? entity.Studio.Name : null).ThenBy(entity => entity.Name)
+                : query.OrderBy(entity => entity.Studio != null ? entity.Studio.Name : null).ThenBy(entity => entity.Name),
+            _ => isDescending
+                ? query.OrderByDescending(entity => entity.Name)
+                : query.OrderBy(entity => entity.Name)
+        };
     }
 }

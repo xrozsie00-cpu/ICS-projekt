@@ -8,10 +8,10 @@ public record LibraryEntity
     public Guid Id { get; set; }
     public required string Name { get; set; }
     
-    // Vazba 1:N - Knihovna patří jednomu uživateli
+    // 1:N relationship - a library belongs to one user.
     public Guid UserId { get; set; }
     public UserEntity? Owner { get; set; }
 
-    // Vazba M:N - Knihovna obsahuje mnoho her (přes spojovací entitu)
+    // M:N relationship - a library contains many games (through a join entity).
     public ICollection<LibraryGameTitleEntity> LibraryGameTitles { get; set; } = new List<LibraryGameTitleEntity>();
 }
