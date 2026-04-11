@@ -2,11 +2,10 @@ namespace GameLauncher.DAL.Repositories;
 
 public interface IRepository<TEntity> where TEntity : class
 {
-    // Vrátí všechna data. IQueryable umožnuje EF Core 
-    // efektivně filtrovat data až v databázi.
+    // Returns all data. IQueryable lets EF Core apply filters directly in the database.
     IQueryable<TEntity> Get();
-    
-    // Zakladni operace s daty 
+
+    // Basic data operations 
     void Insert(TEntity entity);
     void Update(TEntity entity);
     void Delete(Guid id);

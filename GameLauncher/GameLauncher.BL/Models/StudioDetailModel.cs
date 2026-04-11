@@ -7,6 +7,6 @@ public record StudioDetailModel
     public string? Description { get; init; }
     public string? Country { get; init; }
     
-    // Seznam her, které studio vydalo
+    // Games released by the studio
     public List<GameTitleListModel> Games { get; init; } = new();
 }

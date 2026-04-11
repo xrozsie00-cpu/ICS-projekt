@@ -10,6 +10,6 @@ public record StudioEntity
     public string? Description { get; set; }
     public string? Country { get; set; }
 
-    // Studio vydalo mnoho her
+    // A studio can release many games.
     public ICollection<GameTitleEntity> Games { get; set; } = new List<GameTitleEntity>();
 }
