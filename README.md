@@ -1,20 +1,50 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# GameLauncher - ICS Project
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+## Introduction
+This project is a game launcher application (similar to Steam, Epic Games, or EA app) developed as part of the ICS course. The application allows users to browse various game titles and manage them within their personal libraries. 
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+The project is currently in **Phase 2** (Repositories and Mapping), focusing on business logic, data persistence, and automated testing.
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+## Project Structure
+The solution follows a layered architecture to ensure separation of concerns and maintainability:
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+* **`GameLauncher.DAL` (Data Access Layer):** * Handles persistent data storage using SQLite and Entity Framework Core (Code First).
+    * Contains entity definitions, `DbContext`, and database migrations.
+    * Implements the Repository pattern to encapsulate database access.
+* **`GameLauncher.BL` (Business Layer):** * Contains the core business logic and service facades.
+    * Maps database entities to DTOs/Models to ensure entities are not leaked to the presentation layer.
+    * Implements filtering, sorting, and searching logic performed at the database level.
+* **`GameLauncher.DAL.Tests`:** * Contains automated unit and integration tests to verify the functionality of the data layer.
+* **`docs`:** * Stores project documentation, including the generated ER diagram and UI wireframes.
+
+## Data Model
+The application implements the following core entities as required by the assignment:
+* **Game Title:** Name, description, PEGI rating, and studio.
+* **Library:** Collections of game titles belonging to a specific user.
+* **User:** User profile information including username and email.
+
+## Getting Started
+
+### Prerequisites
+* [.NET 8.0 SDK](https://dotnet.microsoft.com/download)
+* A C# compatible IDE (Visual Studio, JetBrains Rider, or PyCharm with plugins)
+* EF Core tools: `dotnet tool install --global dotnet-ef`
+
+### Installation
+1.  Clone the repository.
+2.  Navigate to the solution folder.
+3.  Restore NuGet packages:
+    ```bash
+    dotnet restore
+    ```
+4.  Apply database migrations to create the local SQLite database:
+    ```bash
+    dotnet ef database update --project GameLauncher.DAL
+    ```
+
+## Build and Test
+We use **Azure Pipelines** for Continuous Integration. Every push to the main branch triggers an automatic build and test execution.
+
+To run tests locally:
+```bash
+dotnet test
