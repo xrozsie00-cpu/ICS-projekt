@@ -1,4 +1,4 @@
-namespace GameLauncher.BL.Models;
+namespace GameLauncher.BL.Models.QueryModels;
 
 public record UserListQueryModel
 {

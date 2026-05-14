@@ -2,6 +2,7 @@ using GameLauncher.DAL.Entities;
 using GameLauncher.DAL.Repositories;
 using GameLauncher.BL.Models;
 using GameLauncher.BL.Mappers;
+using GameLauncher.BL.Models.QueryModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace GameLauncher.BL.Facades;
@@ -39,6 +40,14 @@ public class GameTitleFacade
             query = query.Where(entity => entity.Category == queryModel.Category);
         }
 
+        if (!string.IsNullOrWhiteSpace(queryModel.StudioName))
+        {
+            var studioPattern = $"%{queryModel.StudioName.Trim()}%";
+            query = query.Where(entity => 
+                entity.Studio != null && 
+                EF.Functions.Like(entity.Studio.Name, studioPattern));
+        }
+        
         if (queryModel.StudioId.HasValue)
         {
             query = query.Where(entity => entity.StudioId == queryModel.StudioId);

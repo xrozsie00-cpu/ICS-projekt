@@ -2,6 +2,7 @@ using GameLauncher.DAL.Entities;
 using GameLauncher.DAL.Repositories;
 using GameLauncher.BL.Models;
 using GameLauncher.BL.Mappers;
+using GameLauncher.BL.Models.QueryModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace GameLauncher.BL.Facades;
