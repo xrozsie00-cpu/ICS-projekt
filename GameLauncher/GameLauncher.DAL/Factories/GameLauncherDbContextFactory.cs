@@ -3,9 +3,13 @@ using Microsoft.EntityFrameworkCore.Design;
 
 namespace GameLauncher.DAL;
 
-public class GameLauncherDbContextFactory : IDesignTimeDbContextFactory<GameLauncherDbContext>
+public class GameLauncherDbContextFactory : IDesignTimeDbContextFactory<GameLauncherDbContext>, IDbContextFactory<GameLauncherDbContext>
 {
-    public GameLauncherDbContext CreateDbContext(string[] args)
+    //for migrations
+    public GameLauncherDbContext CreateDbContext(string[] args) => CreateDbContext();
+
+    //for MAUI app
+    public GameLauncherDbContext CreateDbContext()
     {
         var optionsBuilder = new DbContextOptionsBuilder<GameLauncherDbContext>();
         
