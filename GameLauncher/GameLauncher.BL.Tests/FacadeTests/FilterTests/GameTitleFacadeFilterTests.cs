@@ -1,4 +1,5 @@
 ﻿using GameLauncher.BL.Models;
+using GameLauncher.BL.Models.QueryModels;
 using GameLauncher.BL.Tests.FacadeTests;
 using GameLauncher.BL.Tests.Seeds;
 using Xunit.Abstractions;
@@ -9,8 +10,8 @@ public class GameTitleFacadeFilterTests : FacadeTestsBase
 {
     public GameTitleFacadeFilterTests(ITestOutputHelper output) : base(output) { }
 
-    // ── No filter (default) ───────────────────────────────────────────────────
 
+    
     [Fact]
     public void GetGameList_NoQuery_ReturnsAllGames()
     {
@@ -22,8 +23,8 @@ public class GameTitleFacadeFilterTests : FacadeTestsBase
         Assert.Equal(2, result.Count);
     }
 
-    // ── SearchText ────────────────────────────────────────────────────────────
 
+    
     [Fact]
     public void GetGameList_SearchText_MatchesName()
     {
@@ -94,8 +95,8 @@ public class GameTitleFacadeFilterTests : FacadeTestsBase
         Assert.Equal(2, result.Count);
     }
 
-    // ── Category filter ───────────────────────────────────────────────────────
 
+    
     [Fact]
     public void GetGameList_FilterByCategory_ReturnsOnlyMatchingGames()
     {
@@ -119,8 +120,8 @@ public class GameTitleFacadeFilterTests : FacadeTestsBase
         Assert.Empty(result);
     }
 
-    // ── StudioId filter ───────────────────────────────────────────────────────
 
+    
     [Fact]
     public void GetGameList_FilterByStudioId_ReturnsOnlyThatStudiosGames()
     {
@@ -147,8 +148,8 @@ public class GameTitleFacadeFilterTests : FacadeTestsBase
         Assert.Empty(result);
     }
 
-    // ── PegiRating filter ─────────────────────────────────────────────────────
 
+    
     [Fact]
     public void GetGameList_FilterByMinPegi_ExcludesLowerRatedGames()
     {
@@ -203,8 +204,8 @@ public class GameTitleFacadeFilterTests : FacadeTestsBase
         Assert.Empty(result);
     }
 
-    // ── Sorting ───────────────────────────────────────────────────────────────
 
+    
     [Fact]
     public void GetGameList_SortByName_Ascending_ReturnsAlphabeticOrder()
     {
@@ -301,8 +302,8 @@ public class GameTitleFacadeFilterTests : FacadeTestsBase
         Assert.Equal("Half-Life 2", result[1].Name);
     }
 
-    // ── Combined filters ──────────────────────────────────────────────────────
 
+    
     [Fact]
     public void GetGameList_CategoryAndMinPegi_CombinedFiltersApplied()
     {
@@ -332,5 +333,21 @@ public class GameTitleFacadeFilterTests : FacadeTestsBase
         });
 
         Assert.Empty(result);
+    }
+    
+    [Fact]
+    public void GetGameList_FilterByStudioName_ReturnsFilteredGames()
+    {
+        using var dbx = CreateDbContext();
+        var facade = CreateGameTitleFacade(dbx);
+    
+        var studioName = "Valve"; 
+    
+        var query = new GameTitleListQueryModel { StudioName = studioName };
+
+        var result = facade.GetGameList(query);
+
+        Assert.NotEmpty(result);
+        Assert.All(result, game => Assert.Contains(studioName, game.StudioName, StringComparison.OrdinalIgnoreCase));
     }
 }

@@ -8,6 +8,5 @@ public record UserDetailModel
     public required string Username { get; init; }
     public required string Email { get; init; }
     
-    // Libraries that belong to the user
     public List<LibraryListModel> Libraries { get; init; } = new();
 }

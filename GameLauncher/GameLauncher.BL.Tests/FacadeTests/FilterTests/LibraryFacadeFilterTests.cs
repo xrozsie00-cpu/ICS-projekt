@@ -1,4 +1,5 @@
 ﻿using GameLauncher.BL.Models;
+using GameLauncher.BL.Models.QueryModels;
 using GameLauncher.BL.Tests.FacadeTests;
 using GameLauncher.BL.Tests.Seeds;
 using Xunit.Abstractions;
