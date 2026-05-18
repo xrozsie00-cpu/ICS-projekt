@@ -25,4 +25,11 @@ public partial class UserDashboardPage : ContentPage
     {
         await Shell.Current.GoToAsync("..");
     }
+
+    private async void OnLibraryTapped(object? sender, TappedEventArgs e)
+    {
+        var libraryName = e.Parameter?.ToString() ?? "Library";
+        var route = $"library-dashboard?libraryName={Uri.EscapeDataString(libraryName)}";
+        await Shell.Current.GoToAsync(route);
+    }
 }
