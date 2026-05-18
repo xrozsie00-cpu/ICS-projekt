@@ -24,27 +24,23 @@ public static class MauiProgram
         builder.Logging.AddDebug();
 #endif
         
-        // 1. DAL Layer - DbContext and Factory
-        // Registers the factory for creating database contexts with a local SQLite file.
+        //DAL Layer - registers factory for creating db contexts 
         builder.Services.AddSingleton<IDbContextFactory<GameLauncherDbContext>>(
             new GameLauncherDbContextFactory());
-
-        // 2. DAL Layer - Repositories
-        // Registered as Transient because they are lightweight and should be created per request.
+        
+        //DAL layer - registered as Transient bcs should be created per request
         builder.Services.AddTransient<GameTitleRepository>();
         builder.Services.AddTransient<LibraryRepository>();
         builder.Services.AddTransient<UserRepository>();
         builder.Services.AddTransient<StudioRepository>();
-
-        // 3. BL Layer - Facades
-        // ViewModels will request these through their constructors.
+        
+        //BL layer - ViewModel will request through their constructors
         builder.Services.AddTransient<GameTitleFacade>();
         builder.Services.AddTransient<LibraryFacade>();
         builder.Services.AddTransient<UserFacade>();
         builder.Services.AddTransient<StudioFacade>();
-
-        // 4. App Layer - ViewModels (Task 25)
-        // Registering both List and Detail ViewModels for each entity.
+        
+        //App Layer - registering List + Detail VM for each entity
         builder.Services.AddTransient<GameTitleListViewModel>();
         builder.Services.AddTransient<GameTitleDetailViewModel>();
         builder.Services.AddTransient<LibraryListViewModel>();
