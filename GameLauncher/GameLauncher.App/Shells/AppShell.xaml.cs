@@ -1,0 +1,12 @@
+using GameLauncher.App.Views;
+
+namespace GameLauncher.App.Shells;
+
+public partial class AppShell : Shell
+{
+    public AppShell()
+    {
+        InitializeComponent();
+        Routing.RegisterRoute("user-dashboard", typeof(UserDashboardPage));
+    }
+}

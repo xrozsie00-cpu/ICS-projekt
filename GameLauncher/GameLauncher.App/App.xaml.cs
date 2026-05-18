@@ -1,4 +1,5 @@
-﻿using GameLauncher.App.Views;
+﻿using GameLauncher.App.Shells;
+using GameLauncher.App.Views;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace GameLauncher.App;
@@ -12,6 +13,6 @@ public partial class App : Application
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        return new Window(new UserSelectionPage());
+        return new Window(new Shells.AppShell());
     }
 }
