@@ -84,8 +84,9 @@
                         </Grid>
                     </Border>
 
-                    <Border Grid.Column="3" Style="{StaticResource NeonBorderStyle}" Padding="12" VerticalOptions="Center" WidthRequest="50" HeightRequest="50">
-                        <Image Source="search.png" Aspect="AspectFit" WidthRequest="18" HeightRequest="18" HorizontalOptions="Center" VerticalOptions="Center" Margin="0" />
+                    <Border Grid.Column="3" Style="{StaticResource NeonBorderStyle}" Padding="12" VerticalOptions="Center" WidthRequest="220" HeightRequest="50">
+                        <Entry x:Name="SearchGameEntry" BackgroundColor="Transparent" TextColor="#FFFFFF" Placeholder="Search game" Margin="0" VerticalOptions="Center" />
+                        <Image Source="search.png" Aspect="AspectFit" WidthRequest="20" HeightRequest="20" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,12,0" />
                     </Border>
                 </Grid>
 
@@ -213,6 +214,9 @@
                         <Border Style="{StaticResource NeonBorderStyle}" WidthRequest="280" HeightRequest="440" Margin="0,0,20,20">
                             <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="16">
                                  <Border Stroke="#00C2FF" StrokeThickness="1.5" WidthRequest="64" HeightRequest="64" StrokeDashArray="4,4" BackgroundColor="Transparent">
+                                     <Border.GestureRecognizers>
+                                         <TapGestureRecognizer Tapped="OnAddGameTapped" />
+                                     </Border.GestureRecognizers>
                                      <Border.StrokeShape>
                                          <RoundRectangle CornerRadius="32" />
                                      </Border.StrokeShape>
@@ -276,6 +280,51 @@
                 <TapGestureRecognizer Tapped="OnSortOverlayTapped" />
             </BoxView.GestureRecognizers>
         </BoxView>
+
+      
+        <Grid x:Name="AddGameOverlay" Grid.Row="0" Grid.RowSpan="2" IsVisible="False" InputTransparent="False" ZIndex="200">
+            <BoxView Color="#80000000" HorizontalOptions="Fill" Opacity="0.1" VerticalOptions="Fill">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAddGameOverlayTapped" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Padding="0">
+                <Border Stroke="#00C2FF" StrokeThickness="1.5" BackgroundColor="#060A11" WidthRequest="520" Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Label Text="ADD GAME" TextColor="#FFFFFF" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="✕" TextColor="#A0AAB5" FontSize="20" HorizontalOptions="End" VerticalOptions="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnAddGameCloseTapped" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+
+                        <VerticalStackLayout Grid.Row="1" Spacing="8" Margin="0,16,0,0">
+                            <Label Text="Game name" TextColor="#3B6273" FontSize="12" />
+                            <Border Stroke="#00C2FF" StrokeThickness="1.5" BackgroundColor="Transparent" HeightRequest="45">
+                                <Entry x:Name="NewGameNameEntry" BackgroundColor="Transparent" TextColor="#FFFFFF" Placeholder="Enter game name" Margin="10,0" VerticalOptions="Center" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="End" Margin="0,20,0,0">
+                            <Button Text="Add game" BackgroundColor="#00C2FF" TextColor="#060A11" CornerRadius="0" FontAttributes="Bold" Clicked="OnAddGameConfirmClicked" />
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
 
     </Grid>
 </ContentPage>

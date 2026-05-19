@@ -72,4 +72,33 @@ public partial class LibraryDashboardPage : ContentPage
             StudioDescriptionValue.Text = parts[2].Trim();
         }
     }
+
+    private void OnAddGameTapped(object? sender, TappedEventArgs e)
+    {
+        AddGameOverlay!.IsVisible = true;
+    }
+
+    private void OnAddGameCloseTapped(object? sender, TappedEventArgs e)
+    {
+        AddGameOverlay!.IsVisible = false;
+    }
+
+    private void OnAddGameOverlayTapped(object? sender, TappedEventArgs e)
+    {
+        AddGameOverlay!.IsVisible = false;
+    }
+
+    private void OnAddGameConfirmClicked(object? sender, EventArgs e)
+    {
+        var name = NewGameNameEntry?.Text?.Trim();
+        if (string.IsNullOrEmpty(name))
+        {
+            return;
+        }
+
+        // TODO: call BL/facade to add game to current library.
+        AddGameOverlay!.IsVisible = false;
+        if (NewGameNameEntry != null)
+            NewGameNameEntry.Text = string.Empty;
+    }
 }

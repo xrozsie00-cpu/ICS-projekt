@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="GameLauncher.App.Views.UserDashboardPage"
@@ -41,174 +40,247 @@
         </Style>
     </ContentPage.Resources>
 
-    <ScrollView>
-        <VerticalStackLayout Padding="48" Spacing="34">
-            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="18">
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="48" Spacing="34">
+                <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="18">
 
-                <Grid Grid.Column="0" WidthRequest="56" HeightRequest="56" VerticalOptions="Center" BackgroundColor="Transparent">
-                    <Image Source="arrow.png" Aspect="AspectFit" WidthRequest="56" HeightRequest="56" HorizontalOptions="Center" VerticalOptions="Center" Margin="0" />
-                    <Grid.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnBackTapped" />
-                    </Grid.GestureRecognizers>
+                    <Grid Grid.Column="0" WidthRequest="56" HeightRequest="56" VerticalOptions="Center"
+                          BackgroundColor="Transparent">
+                        <Image Source="arrow.png" Aspect="AspectFit" WidthRequest="55" HeightRequest="55"
+                               HorizontalOptions="Center" VerticalOptions="Center" Margin="0" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBackTapped" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+
+                    <HorizontalStackLayout Grid.Column="1" Spacing="12" VerticalOptions="Center">
+                        <Label Text="|" TextColor="#00C2FF" FontSize="36" FontAttributes="Bold" />
+                        <VerticalStackLayout Spacing="0">
+                            <Label Text="USER DASHBOARD" TextColor="#FFFFFF" FontSize="32" />
+                            <Label x:Name="UserNameLabel" Text="username user1" TextColor="#3B6273" FontSize="14" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <Border Grid.Column="2" Stroke="#00C2FF" StrokeThickness="1" Padding="20,10"
+                            BackgroundColor="Transparent" VerticalOptions="Center">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAddLibraryTapped" />
+                        </Border.GestureRecognizers>
+                        <Border.StrokeShape>
+                            <Rectangle />
+                        </Border.StrokeShape>
+                        <Label Text="ADD LIBRARY" TextColor="#A0AAB5" FontSize="14" />
+                    </Border>
                 </Grid>
 
-                <HorizontalStackLayout Grid.Column="1" Spacing="12" VerticalOptions="Center">
-                    <Label Text="|" TextColor="#00C2FF" FontSize="36" FontAttributes="Bold" />
-                    <VerticalStackLayout Spacing="0">
-                        <Label Text="USER DASHBOARD" TextColor="#FFFFFF" FontSize="32" />
-                        <Label x:Name="UserNameLabel" Text="username user1" TextColor="#3B6273" FontSize="14" />
-                    </VerticalStackLayout>
-                </HorizontalStackLayout>
+                <BoxView HeightRequest="1" BackgroundColor="#1A2A3A" Margin="0,-10,0,10" />
 
-                <Border Grid.Column="2" Stroke="#00C2FF" StrokeThickness="1" Padding="20,10"
-                        BackgroundColor="Transparent" VerticalOptions="Center">
-                    <Border.StrokeShape>
-                        <Rectangle />
-                    </Border.StrokeShape>
-                    <Label Text="ADD LIBRARY" TextColor="#A0AAB5" FontSize="14" />
-                </Border>
-            </Grid>
+                <Border Style="{StaticResource SectionBorderStyle}" Padding="0">
+                    <Grid ColumnDefinitions="*, Auto">
 
-            <BoxView HeightRequest="1" BackgroundColor="#1A2A3A" Margin="0,-10,0,10" />
+                        <Grid Grid.Column="0" ColumnDefinitions="Auto, *" Padding="20">
+                            <Border Grid.Column="0" Style="{StaticResource CircularBorderStyle}" WidthRequest="80"
+                                    HeightRequest="80" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Image Source="user.png" Aspect="AspectFit" WidthRequest="45" HeightRequest="45"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
 
-            <Border Style="{StaticResource SectionBorderStyle}" Padding="0">
-                <Grid ColumnDefinitions="*, Auto">
+                            <Grid Grid.Column="1" ColumnDefinitions="Auto, *, Auto, *" RowDefinitions="Auto, Auto"
+                                  ColumnSpacing="20" RowSpacing="20" Margin="40,0,0,0" VerticalOptions="Center">
+                                <Label Grid.Row="0" Grid.Column="0" Text="USERNAME:"
+                                       Style="{StaticResource DetailLabelStyle}" />
+                                <Label Grid.Row="0" Grid.Column="1" Text="user1"
+                                       Style="{StaticResource DetailValueStyle}" />
 
-                    <Grid Grid.Column="0" ColumnDefinitions="Auto, *" Padding="20">
-                        <Border Grid.Column="0" Style="{StaticResource CircularBorderStyle}" WidthRequest="80"
-                                HeightRequest="80" HorizontalOptions="Center" VerticalOptions="Center">
-                            <Image Source="user.png" Aspect="AspectFit" WidthRequest="45" HeightRequest="45"
-                                   HorizontalOptions="Center" VerticalOptions="Center" />
-                        </Border>
+                                <Label Grid.Row="0" Grid.Column="2" Text="EMAIL:"
+                                       Style="{StaticResource DetailLabelStyle}" />
+                                <Label Grid.Row="0" Grid.Column="3" Text="lukassustrzavinacgmail.com"
+                                       Style="{StaticResource DetailValueStyle}" />
 
-                        <Grid Grid.Column="1" ColumnDefinitions="Auto, *, Auto, *" RowDefinitions="Auto, Auto"
-                              ColumnSpacing="20" RowSpacing="20" Margin="40,0,0,0" VerticalOptions="Center">
-                            <Label Grid.Row="0" Grid.Column="0" Text="USERNAME:"
-                                   Style="{StaticResource DetailLabelStyle}" />
-                            <Label Grid.Row="0" Grid.Column="1" Text="user1" Style="{StaticResource DetailValueStyle}" />
+                                <Label Grid.Row="1" Grid.Column="0" Text="FIRST NAME:"
+                                       Style="{StaticResource DetailLabelStyle}" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="Lukáš"
+                                       Style="{StaticResource DetailValueStyle}" />
 
-                            <Label Grid.Row="0" Grid.Column="2" Text="EMAIL:" Style="{StaticResource DetailLabelStyle}" />
-                            <Label Grid.Row="0" Grid.Column="3" Text="lukassustrzavinacgmail.com"
-                                   Style="{StaticResource DetailValueStyle}" />
+                                <Label Grid.Row="1" Grid.Column="2" Text="LAST NAME:"
+                                       Style="{StaticResource DetailLabelStyle}" />
+                                <Label Grid.Row="1" Grid.Column="3" Text="Šustr"
+                                       Style="{StaticResource DetailValueStyle}" />
+                            </Grid>
+                        </Grid>
 
-                            <Label Grid.Row="1" Grid.Column="0" Text="FIRST NAME:"
-                                   Style="{StaticResource DetailLabelStyle}" />
-                            <Label Grid.Row="1" Grid.Column="1" Text="Lukáš" Style="{StaticResource DetailValueStyle}" />
-
-                            <Label Grid.Row="1" Grid.Column="2" Text="LAST NAME:"
-                                   Style="{StaticResource DetailLabelStyle}" />
-                            <Label Grid.Row="1" Grid.Column="3" Text="Šustr" Style="{StaticResource DetailValueStyle}" />
+                        <Grid Grid.Column="1" ColumnDefinitions="Auto, Auto" RowDefinitions="Auto"
+                              HorizontalOptions="End"
+                              VerticalOptions="Start">
+                            <Border Grid.Column="0" Stroke="#00C2FF" StrokeThickness="1" Padding="15,5"
+                                    WidthRequest="45"
+                                    HeightRequest="25" BackgroundColor="Transparent">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnEditTapped" />
+                                </Border.GestureRecognizers>
+                                <Border.StrokeShape>
+                                    <Rectangle />
+                                </Border.StrokeShape>
+                                <Image Source="edit.png" Aspect="AspectFit" HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
+                            <Border Grid.Column="1" Stroke="#00C2FF" StrokeThickness="1" Padding="15,5"
+                                    WidthRequest="45"
+                                    HeightRequest="25" BackgroundColor="Transparent" Margin="-1,0,0,0">
+                                <Border.StrokeShape>
+                                    <Rectangle />
+                                </Border.StrokeShape>
+                                <Image Source="trashcan.png" Aspect="AspectFit" HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
                         </Grid>
                     </Grid>
+                </Border>
 
-                    <Grid Grid.Column="1" ColumnDefinitions="Auto, Auto" RowDefinitions="Auto" HorizontalOptions="End"
-                          VerticalOptions="Start">
-                        <Border Grid.Column="0" Stroke="#00C2FF" StrokeThickness="1" Padding="15,5" WidthRequest="45"
-                                HeightRequest="25" BackgroundColor="Transparent">
-                            <Border.StrokeShape>
-                                <Rectangle />
-                            </Border.StrokeShape>
-                            <Image Source="edit.png" Aspect="AspectFit" HorizontalOptions="Center"
-                                   VerticalOptions="Center" />
-                        </Border>
-                        <Border Grid.Column="1" Stroke="#00C2FF" StrokeThickness="1" Padding="15,5" WidthRequest="45"
-                                HeightRequest="25" BackgroundColor="Transparent" Margin="-1,0,0,0">
-                            <Border.StrokeShape>
-                                <Rectangle />
-                            </Border.StrokeShape>
-                            <Image Source="trashcan.png" Aspect="AspectFit" HorizontalOptions="Center"
-                                   VerticalOptions="Center" />
-                        </Border>
-                    </Grid>
-                </Grid>
-            </Border>
+                <VerticalStackLayout Spacing="10">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="|" TextColor="#00C2FF" FontSize="24" FontAttributes="Bold" />
+                        <Label Text="MY LIBRARIES (NUM)" TextColor="#FFFFFF" FontSize="20" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <BoxView HeightRequest="1" BackgroundColor="#1A2A3A" />
+                </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="10">
-                <HorizontalStackLayout Spacing="10">
-                    <Label Text="|" TextColor="#00C2FF" FontSize="24" FontAttributes="Bold" />
-                    <Label Text="MY LIBRARIES (NUM)" TextColor="#FFFFFF" FontSize="20" VerticalOptions="Center" />
-                </HorizontalStackLayout>
-                <BoxView HeightRequest="1" BackgroundColor="#1A2A3A" />
+                <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Start">
+
+                    <Border Style="{StaticResource SectionBorderStyle}" WidthRequest="220" HeightRequest="220"
+                            Margin="0,0,20,20" Padding="0">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLibraryTapped" CommandParameter="FAV GAMES" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout>
+                            <Grid ColumnDefinitions="Auto, *, Auto, Auto" Padding="15">
+                                <Border Grid.Column="0" Stroke="#00C2FF" StrokeThickness="1.5" WidthRequest="45"
+                                        HeightRequest="35" Padding="5">
+                                    <Image Source="folder.png" HeightRequest="30" Aspect="AspectFit"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Label Grid.Column="1" Text="FAV GAMES" TextColor="#FFFFFF" FontSize="12"
+                                       Margin="10,0,0,0"
+                                       VerticalOptions="Center" />
+                                <Label Grid.Column="2" Text="items" TextColor="#3B6273" FontSize="10"
+                                       VerticalOptions="Center" Margin="0,0,5,0" />
+                                <Label Grid.Column="3" Text="2" TextColor="#00C2FF" FontSize="12"
+                                       VerticalOptions="Center" />
+                            </Grid>
+
+                            <BoxView HeightRequest="1" BackgroundColor="#1A2A3A" />
+
+                            <VerticalStackLayout Padding="15" Spacing="5">
+                                <Label Text="GAMES:" TextColor="#3B6273" FontSize="10" Margin="0,0,0,10" />
+                                <Label Text="R U S T" TextColor="#00C2FF" FontSize="12" />
+                                <Label Text="C S 2" TextColor="#00C2FF" FontSize="12" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource SectionBorderStyle}" WidthRequest="220" HeightRequest="220"
+                            Margin="0,0,20,20" Padding="0">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLibraryTapped" CommandParameter="MULTIPLAYER" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout>
+                            <Grid ColumnDefinitions="Auto, *, Auto, Auto" Padding="15">
+                                <Border Grid.Column="0" Stroke="#00C2FF" StrokeThickness="1.5" WidthRequest="45"
+                                        HeightRequest="35" Padding="5">
+                                    <Image Source="folder.png" HeightRequest="30" Aspect="AspectFit"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Label Grid.Column="1" Text="MULTIPLAYER" TextColor="#FFFFFF" FontSize="12"
+                                       Margin="10,0,0,0" VerticalOptions="Center" />
+                                <Label Grid.Column="2" Text="items" TextColor="#3B6273" FontSize="10"
+                                       VerticalOptions="Center" Margin="0,0,5,0" />
+                                <Label Grid.Column="3" Text="3" TextColor="#00C2FF" FontSize="12"
+                                       VerticalOptions="Center" />
+                            </Grid>
+
+                            <BoxView HeightRequest="1" BackgroundColor="#1A2A3A" />
+
+                            <VerticalStackLayout Padding="15" Spacing="5">
+                                <Label Text="GAMES:" TextColor="#3B6273" FontSize="10" Margin="0,0,0,10" />
+                                <Label Text="R U S T" TextColor="#00C2FF" FontSize="12" />
+                                <Label Text="C S 2" TextColor="#00C2FF" FontSize="12" />
+                                <Label Text="A O E" TextColor="#00C2FF" FontSize="12" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource SectionBorderStyle}" WidthRequest="220" HeightRequest="220"
+                            Margin="0,0,20,20" Padding="0">
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="20">
+                            <Border Stroke="#00C2FF" StrokeThickness="1.5" WidthRequest="80" HeightRequest="80"
+                                    StrokeDashArray="4,4" BackgroundColor="Transparent">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnAddLibraryTapped" />
+                                </Border.GestureRecognizers>
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="40" />
+                                </Border.StrokeShape>
+                                <Image Source="plus.png" Aspect="AspectFit" WidthRequest="32" HeightRequest="32"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="Add Library" TextColor="#FFFFFF" FontSize="16" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </FlexLayout>
+
             </VerticalStackLayout>
+        </ScrollView>
 
-            <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Start">
+        <Grid x:Name="AddLibraryOverlay" IsVisible="False" InputTransparent="False" HorizontalOptions="Fill"
+              VerticalOptions="Fill" ZIndex="100">
 
-                <Border Style="{StaticResource SectionBorderStyle}" WidthRequest="220" HeightRequest="220"
-                        Margin="0,0,20,20" Padding="0">
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnLibraryTapped" CommandParameter="FAV GAMES" />
-                    </Border.GestureRecognizers>
-                    <VerticalStackLayout>
-                        <Grid ColumnDefinitions="Auto, *, Auto, Auto" Padding="15">
-                            <Border Grid.Column="0" Stroke="#00C2FF" StrokeThickness="1.5" WidthRequest="45"
-                                    HeightRequest="35" Padding="5">
-                                <Image Source="folder.png" HeightRequest="30" Aspect="AspectFit"
-                                       HorizontalOptions="Center" VerticalOptions="Center" />
-                            </Border>
-                            <Label Grid.Column="1" Text="FAV GAMES" TextColor="#FFFFFF" FontSize="12" Margin="10,0,0,0"
-                                   VerticalOptions="Center" />
-                            <Label Grid.Column="2" Text="items" TextColor="#3B6273" FontSize="10"
-                                   VerticalOptions="Center" Margin="0,0,5,0" />
-                            <Label Grid.Column="3" Text="2" TextColor="#00C2FF" FontSize="12" VerticalOptions="Center" />
+            <BoxView Color="#80000000" Grid.RowSpan="1" HorizontalOptions="Fill" Opacity="0.1" VerticalOptions="Fill">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAddLibraryOverlayTapped" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Padding="0">
+                <Border Stroke="#00C2FF" StrokeThickness="1.5" BackgroundColor="#060A11" WidthRequest="520"
+                        Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Label Text="ADD LIBRARY" TextColor="#FFFFFF" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="✕" TextColor="#A0AAB5" FontSize="20" HorizontalOptions="End"
+                                   VerticalOptions="Center" Margin="0,0,0,0">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnAddLibraryCloseTapped" />
+                                </Label.GestureRecognizers>
+                            </Label>
                         </Grid>
 
-                        <BoxView HeightRequest="1" BackgroundColor="#1A2A3A" />
-
-                        <VerticalStackLayout Padding="15" Spacing="5">
-                            <Label Text="GAMES:" TextColor="#3B6273" FontSize="10" Margin="0,0,0,10" />
-                            <Label Text="R U S T" TextColor="#00C2FF" FontSize="12" />
-                            <Label Text="C S 2" TextColor="#00C2FF" FontSize="12" />
-                        </VerticalStackLayout>
-                    </VerticalStackLayout>
-                </Border>
-
-                <Border Style="{StaticResource SectionBorderStyle}" WidthRequest="220" HeightRequest="220"
-                        Margin="0,0,20,20" Padding="0">
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnLibraryTapped" CommandParameter="MULTIPLAYER" />
-                    </Border.GestureRecognizers>
-                    <VerticalStackLayout>
-                        <Grid ColumnDefinitions="Auto, *, Auto, Auto" Padding="15">
-                            <Border Grid.Column="0" Stroke="#00C2FF" StrokeThickness="1.5" WidthRequest="45"
-                                    HeightRequest="35" Padding="5">
-                                <Image Source="folder.png" HeightRequest="30" Aspect="AspectFit"
-                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Row="1" Spacing="8" Margin="0,16,0,0">
+                            <Label Text="Library name" TextColor="#3B6273" FontSize="12" />
+                            <Border Stroke="#00C2FF" StrokeThickness="1.5" BackgroundColor="Transparent" HeightRequest="45">
+                                <Entry x:Name="NewLibraryNameEntry" BackgroundColor="Transparent" TextColor="#FFFFFF"
+                                       Placeholder="Enter library name" Margin="10,0" VerticalOptions="Center"/>
                             </Border>
-                            <Label Grid.Column="1" Text="MULTIPLAYER" TextColor="#FFFFFF" FontSize="12"
-                                   Margin="10,0,0,0" VerticalOptions="Center" />
-                            <Label Grid.Column="2" Text="items" TextColor="#3B6273" FontSize="10"
-                                   VerticalOptions="Center" Margin="0,0,5,0" />
-                            <Label Grid.Column="3" Text="3" TextColor="#00C2FF" FontSize="12" VerticalOptions="Center" />
-                        </Grid>
-
-                        <BoxView HeightRequest="1" BackgroundColor="#1A2A3A" />
-
-                        <VerticalStackLayout Padding="15" Spacing="5">
-                            <Label Text="GAMES:" TextColor="#3B6273" FontSize="10" Margin="0,0,0,10" />
-                            <Label Text="R U S T" TextColor="#00C2FF" FontSize="12" />
-                            <Label Text="C S 2" TextColor="#00C2FF" FontSize="12" />
-                            <Label Text="A O E" TextColor="#00C2FF" FontSize="12" />
                         </VerticalStackLayout>
-                    </VerticalStackLayout>
+
+                        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="End" Margin="0,20,0,0">
+                            <Button Text="Add library" BackgroundColor="#00C2FF" TextColor="#060A11" CornerRadius="0" FontAttributes="Bold"
+                                    Clicked="OnAddLibraryConfirmClicked" />
+                        </HorizontalStackLayout>
+                    </Grid>
                 </Border>
-
-                <Border Style="{StaticResource SectionBorderStyle}" WidthRequest="220" HeightRequest="220"
-                        Margin="0,0,20,20" Padding="0">
-                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="20">
-                        <Border Stroke="#00C2FF" StrokeThickness="1.5" WidthRequest="80" HeightRequest="80"
-                                StrokeDashArray="4,4" BackgroundColor="Transparent">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="40" />
-                            </Border.StrokeShape>
-                            <Image Source="plus.png" Aspect="AspectFit" WidthRequest="32" HeightRequest="32"
-                                   HorizontalOptions="Center" VerticalOptions="Center" />
-                        </Border>
-                        <Label Text="Add Library" TextColor="#FFFFFF" FontSize="16" HorizontalOptions="Center" />
-                    </VerticalStackLayout>
-                </Border>
-
-            </FlexLayout>
-
-        </VerticalStackLayout>
-    </ScrollView>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
 </ContentPage>

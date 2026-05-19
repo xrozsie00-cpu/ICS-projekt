@@ -57,14 +57,17 @@
                 <HorizontalStackLayout Grid.Column="1" Spacing="12" VerticalOptions="Center">
                     <Label Text="|" TextColor="#00C2FF" FontSize="36" FontAttributes="Bold" />
                     <VerticalStackLayout Spacing="0">
-                        <Label Text="ADD USER" TextColor="#FFFFFF" FontSize="32" />
-                        <Label Text="username @user1" TextColor="#3B6273" FontSize="14" />
+                        <Label x:Name="HeaderLabel" Text="ADD USER" TextColor="#FFFFFF" FontSize="32" />
+                        <Label x:Name="SubHeaderLabel" Text="username @user1" TextColor="#3B6273" FontSize="14" />
                     </VerticalStackLayout>
                 </HorizontalStackLayout>
 
                 <Border Grid.Column="2" Stroke="#00C2FF" StrokeThickness="1" Padding="15,10" BackgroundColor="Transparent" VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSaveTapped" />
+                    </Border.GestureRecognizers>
                     <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
-                        <Label Text="SAVE CHANGES" TextColor="#FFFFFF" FontSize="14" VerticalOptions="Center" />
+                        <Label x:Name="SaveLabel" Text="SAVE CHANGES" TextColor="#FFFFFF" FontSize="14" VerticalOptions="Center" />
                         <Image Source="folder.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
                     </HorizontalStackLayout>
                 </Border>
