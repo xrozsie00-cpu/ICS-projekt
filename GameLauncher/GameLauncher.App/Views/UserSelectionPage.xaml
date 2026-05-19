@@ -123,6 +123,9 @@
                 </Border>
                 
                 <Border Style="{StaticResource UserCardStyle}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAddUserTapped" />
+                    </Border.GestureRecognizers>
                     <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="20">
                         <Border Stroke="#00C2FF" StrokeThickness="1.5" WidthRequest="80" HeightRequest="80" StrokeDashArray="4,4" BackgroundColor="Transparent">
                             <Border.StrokeShape>

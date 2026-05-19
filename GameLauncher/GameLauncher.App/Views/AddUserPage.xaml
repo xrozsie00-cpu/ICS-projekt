@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameLauncher.App.Views.AddUserPage"
+             BackgroundColor="#060A11"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Resources>
+        <Style x:Key="SectionBorderStyle" TargetType="Border">
+            <Setter Property="Stroke" Value="#00C2FF" />
+            <Setter Property="StrokeThickness" Value="1.5" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="Padding" Value="40" />
+            <Setter Property="StrokeShape">
+                <Rectangle />
+            </Setter>
+        </Style>
+
+        <Style x:Key="CircularBorderStyle" TargetType="Border">
+            <Setter Property="Stroke" Value="#00C2FF" />
+            <Setter Property="StrokeThickness" Value="1.5" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="StrokeShape">
+                <RoundRectangle CornerRadius="1000" />
+            </Setter>
+        </Style>
+
+        <Style x:Key="TechLabelStyle" TargetType="Label">
+            <Setter Property="TextColor" Value="#FFFFFF" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+
+        <Style x:Key="InputBorderStyle" TargetType="Border">
+            <Setter Property="Stroke" Value="#00C2FF" />
+            <Setter Property="StrokeThickness" Value="1.5" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="HeightRequest" Value="45" />
+            <Setter Property="StrokeShape">
+                <Rectangle />
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="48" Spacing="34">
+            
+            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="18">
+                
+                <Grid Grid.Column="0" WidthRequest="56" HeightRequest="56" VerticalOptions="Center" BackgroundColor="Transparent">
+                    <Image Source="arrow.png" Aspect="AspectFit" WidthRequest="56" HeightRequest="56" HorizontalOptions="Center" VerticalOptions="Center" Margin="0" />
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackTapped" />
+                    </Grid.GestureRecognizers>
+                </Grid>
+                
+                <HorizontalStackLayout Grid.Column="1" Spacing="12" VerticalOptions="Center">
+                    <Label Text="|" TextColor="#00C2FF" FontSize="36" FontAttributes="Bold" />
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="ADD USER" TextColor="#FFFFFF" FontSize="32" />
+                        <Label Text="username @user1" TextColor="#3B6273" FontSize="14" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <Border Grid.Column="2" Stroke="#00C2FF" StrokeThickness="1" Padding="15,10" BackgroundColor="Transparent" VerticalOptions="Center">
+                    <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                        <Label Text="SAVE CHANGES" TextColor="#FFFFFF" FontSize="14" VerticalOptions="Center" />
+                        <Image Source="folder.png" WidthRequest="18" HeightRequest="18" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+
+            <BoxView HeightRequest="1" BackgroundColor="#1A2A3A" Margin="0,-10,0,10" />
+
+            <Grid>
+                <Border Style="{StaticResource SectionBorderStyle}">
+                    <Grid ColumnDefinitions="Auto, *" ColumnSpacing="50">
+                        
+                        <Border Grid.Column="0" Style="{StaticResource CircularBorderStyle}" WidthRequest="100" HeightRequest="100" VerticalOptions="Center">
+                            <Image Source="user.png" Aspect="AspectFit" WidthRequest="50" HeightRequest="50" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        
+                        <Grid Grid.Column="1" ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="30" RowSpacing="30" VerticalOptions="Center">
+                            
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="8">
+                                <Label Text="FIRST NAME:" Style="{StaticResource TechLabelStyle}" />
+                                <Border Style="{StaticResource InputBorderStyle}">
+                                    <Entry x:Name="FirstNameEntry" BackgroundColor="Transparent" TextColor="#00C2FF" Margin="10,0" VerticalOptions="Center"/>
+                                </Border>
+                            </VerticalStackLayout>
+                            
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="8">
+                                <Label Text="LAST NAME:" Style="{StaticResource TechLabelStyle}" />
+                                <Border Style="{StaticResource InputBorderStyle}">
+                                    <Entry x:Name="LastNameEntry" BackgroundColor="Transparent" TextColor="#00C2FF" Margin="10,0" VerticalOptions="Center"/>
+                                </Border>
+                            </VerticalStackLayout>
+                            
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="8">
+                                <Label Text="USERNAME:" Style="{StaticResource TechLabelStyle}" />
+                                <Border Style="{StaticResource InputBorderStyle}">
+                                    <Entry x:Name="UsernameEntry" BackgroundColor="Transparent" TextColor="#00C2FF" Margin="10,0" VerticalOptions="Center"/>
+                                </Border>
+                            </VerticalStackLayout>
+                            
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="8">
+                                <Label Text="EMAIL:" Style="{StaticResource TechLabelStyle}" />
+                                <Border Style="{StaticResource InputBorderStyle}">
+                                    <Entry x:Name="EmailEntry" BackgroundColor="Transparent" TextColor="#00C2FF" Margin="10,0" VerticalOptions="Center"/>
+                                </Border>
+                            </VerticalStackLayout>
+                            
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Border Stroke="#00C2FF" StrokeThickness="1.5" BackgroundColor="#060A11" HorizontalOptions="End" VerticalOptions="Start" Padding="15,8">
+                    <Border.StrokeShape>
+                        <Rectangle />
+                    </Border.StrokeShape>
+                    <Image Source="trashcan.png" WidthRequest="16" HeightRequest="16" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
