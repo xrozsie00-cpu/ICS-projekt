@@ -3,12 +3,12 @@
     x:Class="GameLauncher.App.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:GameLauncher.App"
+    xmlns:views="clr-namespace:GameLauncher.App.Views"
     Title="GameLauncher.App">
 
     <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Title="Profiles"
+        ContentTemplate="{DataTemplate views:UserSelectionPage}"
+        Route="UserSelection" />
 
 </Shell>

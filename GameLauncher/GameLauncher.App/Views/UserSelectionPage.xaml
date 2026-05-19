@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameLauncher.App.Views.UserSelectionPage"
+             BackgroundColor="#060A11"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Resources>
+        <Style x:Key="UserCardStyle" TargetType="Border">
+            <Setter Property="Stroke" Value="#00C2FF" />
+            <Setter Property="StrokeThickness" Value="1.5" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="WidthRequest" Value="240" />
+            <Setter Property="HeightRequest" Value="220" />
+            <Setter Property="Padding" Value="20" />
+            <Setter Property="Margin" Value="0, 0, 20, 20" />
+            <Setter Property="StrokeShape">
+                <Rectangle /> 
+            </Setter>
+        </Style>
+
+        <Style x:Key="DetailLabelStyle" TargetType="Label">
+            <Setter Property="TextColor" Value="#3B6273" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+
+        <Style x:Key="DetailValueStyle" TargetType="Label">
+            <Setter Property="TextColor" Value="#00C2FF" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="HorizontalOptions" Value="End" />
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Setter Property="LineBreakMode" Value="TailTruncation" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="48" Spacing="34">
+            
+            <VerticalStackLayout Spacing="0">
+                <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                    <Label Text="|" TextColor="#00C2FF" FontSize="36" FontAttributes="Bold" />
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="PROFILE SELECTION" TextColor="#FFFFFF" FontSize="32" />
+                        <Label Text="Select a profile to continue" TextColor="#3B6273" FontSize="14" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+            
+            <BoxView HeightRequest="1" BackgroundColor="#1A2A3A" Margin="0,-10,0,10" />
+
+            <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Start">
+                
+                <Border Style="{StaticResource UserCardStyle}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnUserCardTapped" CommandParameter="Lukas Petr" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="0">
+                        <Border Stroke="#00C2FF" StrokeThickness="1.5" WidthRequest="70" HeightRequest="70" HorizontalOptions="Center" BackgroundColor="Transparent">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="35" />
+                            </Border.StrokeShape>
+                            <Image Source="user.png" Aspect="AspectFit" WidthRequest="40" HeightRequest="40" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        
+                        <Label Text="user1" TextColor="#FFFFFF" FontSize="18" HorizontalOptions="Center" Margin="0,15,0,15" />
+                        
+                        <BoxView HeightRequest="1" BackgroundColor="#1A2A3A" Margin="-20,0,-20,15" />
+                        
+                        <Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto, Auto" RowSpacing="10">
+                            <Label Grid.Row="0" Grid.Column="0" Text="USERNAME:" Style="{StaticResource DetailLabelStyle}" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="name" Style="{StaticResource DetailValueStyle}" />
+
+                            <Label Grid.Row="1" Grid.Column="0" Text="EMAIL:" Style="{StaticResource DetailLabelStyle}" />
+                            <Label Grid.Row="1" Grid.Column="1" Text="email.gmail.com" Style="{StaticResource DetailValueStyle}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource UserCardStyle}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnUserCardTapped" CommandParameter="Jana Mala" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="0">
+                        <Border Stroke="#00C2FF" StrokeThickness="1.5" WidthRequest="70" HeightRequest="70" HorizontalOptions="Center" BackgroundColor="Transparent">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="35" />
+                            </Border.StrokeShape>
+                            <Image Source="user.png" Aspect="AspectFit" WidthRequest="40" HeightRequest="40" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label Text="user2" TextColor="#FFFFFF" FontSize="18" HorizontalOptions="Center" Margin="0,15,0,15" />
+                        <BoxView HeightRequest="1" BackgroundColor="#1A2A3A" Margin="-20,0,-20,15" />
+                        <Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto, Auto" RowSpacing="10">
+                            <Label Grid.Row="0" Grid.Column="0" Text="USERNAME:" Style="{StaticResource DetailLabelStyle}" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="name" Style="{StaticResource DetailValueStyle}" />
+                            <Label Grid.Row="1" Grid.Column="0" Text="EMAIL:" Style="{StaticResource DetailLabelStyle}" />
+                            <Label Grid.Row="1" Grid.Column="1" Text="email.gmail.com" Style="{StaticResource DetailValueStyle}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+                
+                <Border Style="{StaticResource UserCardStyle}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnUserCardTapped" CommandParameter="Honza Dvorak" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="0">
+                        <Border Stroke="#00C2FF" StrokeThickness="1.5" WidthRequest="70" HeightRequest="70" HorizontalOptions="Center" BackgroundColor="Transparent">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="35" />
+                            </Border.StrokeShape>
+                            <Image Source="user.png" Aspect="AspectFit" WidthRequest="40" HeightRequest="40" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label Text="user3" TextColor="#FFFFFF" FontSize="18" HorizontalOptions="Center" Margin="0,15,0,15" />
+                        <BoxView HeightRequest="1" BackgroundColor="#1A2A3A" Margin="-20,0,-20,15" />
+                        <Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto, Auto" RowSpacing="10">
+                            <Label Grid.Row="0" Grid.Column="0" Text="USERNAME:" Style="{StaticResource DetailLabelStyle}" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="name" Style="{StaticResource DetailValueStyle}" />
+                            <Label Grid.Row="1" Grid.Column="0" Text="EMAIL:" Style="{StaticResource DetailLabelStyle}" />
+                            <Label Grid.Row="1" Grid.Column="1" Text="email.gmail.com" Style="{StaticResource DetailValueStyle}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+                
+                <Border Style="{StaticResource UserCardStyle}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAddUserTapped" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="20">
+                        <Border Stroke="#00C2FF" StrokeThickness="1.5" WidthRequest="80" HeightRequest="80" StrokeDashArray="4,4" BackgroundColor="Transparent">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="40" />
+                            </Border.StrokeShape>
+                            <Image Source="plus.png" Aspect="AspectFit" WidthRequest="45" HeightRequest="45" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        
+                        <Label Text="Add user" TextColor="#FFFFFF" FontSize="18" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </FlexLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

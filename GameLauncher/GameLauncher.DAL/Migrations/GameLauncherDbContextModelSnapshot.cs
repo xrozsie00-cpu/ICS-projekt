@@ -44,6 +44,62 @@ namespace GameLauncher.DAL.Migrations
                     b.HasIndex("StudioId");
 
                     b.ToTable("GameTitles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("88888888-8888-8888-8888-888888888888"),
+                            Category = "FPS",
+                            Description = "Sci-fi first-person shooter focused on physics and storytelling.",
+                            Name = "Half-Life 2",
+                            PegiRating = 16,
+                            StudioId = new Guid("11111111-1111-1111-1111-111111111111")
+                        },
+                        new
+                        {
+                            Id = new Guid("99999999-9999-9999-9999-999999999999"),
+                            Category = "Puzzle",
+                            Description = "Puzzle-platform game based on portals and co-op challenges.",
+                            Name = "Portal 2",
+                            PegiRating = 12,
+                            StudioId = new Guid("11111111-1111-1111-1111-111111111111")
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            Category = "RPG",
+                            Description = "Open-world fantasy RPG following Geralt of Rivia.",
+                            Name = "The Witcher 3",
+                            PegiRating = 18,
+                            StudioId = new Guid("22222222-2222-2222-2222-222222222222")
+                        },
+                        new
+                        {
+                            Id = new Guid("10101010-1010-1010-1010-101010101010"),
+                            Category = "Sandbox",
+                            Description = "Creative sandbox game focused on building, survival and exploration.",
+                            Name = "Minecraft",
+                            PegiRating = 7,
+                            StudioId = new Guid("34343434-3434-3434-3434-343434343434")
+                        },
+                        new
+                        {
+                            Id = new Guid("13131313-1313-1313-1313-131313131313"),
+                            Category = "Action RPG",
+                            Description = "Action RPG with narrated storytelling and hand-painted visuals.",
+                            Name = "Bastion",
+                            PegiRating = 12,
+                            StudioId = new Guid("12121212-1212-1212-1212-121212121212")
+                        },
+                        new
+                        {
+                            Id = new Guid("efefefef-efef-efef-efef-efefefefefef"),
+                            Category = "Roguelike",
+                            Description = "Fast-paced roguelike dungeon crawler inspired by Greek mythology.",
+                            Name = "Hades",
+                            PegiRating = 12,
+                            StudioId = new Guid("12121212-1212-1212-1212-121212121212")
+                        });
                 });
 
             modelBuilder.Entity("GameLauncher.DAL.Entities.LibraryEntity", b =>
@@ -64,6 +120,44 @@ namespace GameLauncher.DAL.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Libraries");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("55555555-5555-5555-5555-555555555555"),
+                            Name = "Alice Main Library",
+                            UserId = new Guid("33333333-3333-3333-3333-333333333333")
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-666666666666"),
+                            Name = "Alice Favorites",
+                            UserId = new Guid("33333333-3333-3333-3333-333333333333")
+                        },
+                        new
+                        {
+                            Id = new Guid("77777777-7777-7777-7777-777777777777"),
+                            Name = "Bob Collection",
+                            UserId = new Guid("44444444-4444-4444-4444-444444444444")
+                        },
+                        new
+                        {
+                            Id = new Guid("90909090-9090-9090-9090-909090909090"),
+                            Name = "Clara Story Games",
+                            UserId = new Guid("56565656-5656-5656-5656-565656565656")
+                        },
+                        new
+                        {
+                            Id = new Guid("abababab-abab-abab-abab-abababababab"),
+                            Name = "David Sandbox Library",
+                            UserId = new Guid("78787878-7878-7878-7878-787878787878")
+                        },
+                        new
+                        {
+                            Id = new Guid("cdcdcdcd-cdcd-cdcd-cdcd-cdcdcdcdcdcd"),
+                            Name = "David Co-op Nights",
+                            UserId = new Guid("78787878-7878-7878-7878-787878787878")
+                        });
                 });
 
             modelBuilder.Entity("GameLauncher.DAL.Entities.LibraryGameTitleEntity", b =>
@@ -86,6 +180,62 @@ namespace GameLauncher.DAL.Migrations
                         .IsUnique();
 
                     b.ToTable("LibraryGameTitles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            GameTitleId = new Guid("88888888-8888-8888-8888-888888888888"),
+                            LibraryId = new Guid("55555555-5555-5555-5555-555555555555")
+                        },
+                        new
+                        {
+                            Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
+                            GameTitleId = new Guid("99999999-9999-9999-9999-999999999999"),
+                            LibraryId = new Guid("55555555-5555-5555-5555-555555555555")
+                        },
+                        new
+                        {
+                            Id = new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd"),
+                            GameTitleId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            LibraryId = new Guid("77777777-7777-7777-7777-777777777777")
+                        },
+                        new
+                        {
+                            Id = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"),
+                            GameTitleId = new Guid("99999999-9999-9999-9999-999999999999"),
+                            LibraryId = new Guid("66666666-6666-6666-6666-666666666666")
+                        },
+                        new
+                        {
+                            Id = new Guid("14141414-1414-1414-1414-141414141414"),
+                            GameTitleId = new Guid("efefefef-efef-efef-efef-efefefefefef"),
+                            LibraryId = new Guid("90909090-9090-9090-9090-909090909090")
+                        },
+                        new
+                        {
+                            Id = new Guid("15151515-1515-1515-1515-151515151515"),
+                            GameTitleId = new Guid("13131313-1313-1313-1313-131313131313"),
+                            LibraryId = new Guid("90909090-9090-9090-9090-909090909090")
+                        },
+                        new
+                        {
+                            Id = new Guid("16161616-1616-1616-1616-161616161616"),
+                            GameTitleId = new Guid("10101010-1010-1010-1010-101010101010"),
+                            LibraryId = new Guid("abababab-abab-abab-abab-abababababab")
+                        },
+                        new
+                        {
+                            Id = new Guid("17171717-1717-1717-1717-171717171717"),
+                            GameTitleId = new Guid("99999999-9999-9999-9999-999999999999"),
+                            LibraryId = new Guid("cdcdcdcd-cdcd-cdcd-cdcd-cdcdcdcdcdcd")
+                        },
+                        new
+                        {
+                            Id = new Guid("18181818-1818-1818-1818-181818181818"),
+                            GameTitleId = new Guid("efefefef-efef-efef-efef-efefefefefef"),
+                            LibraryId = new Guid("cdcdcdcd-cdcd-cdcd-cdcd-cdcdcdcdcdcd")
+                        });
                 });
 
             modelBuilder.Entity("GameLauncher.DAL.Entities.StudioEntity", b =>
@@ -107,6 +257,36 @@ namespace GameLauncher.DAL.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Studios");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Country = "USA",
+                            Description = "American game studio behind Half-Life and Portal.",
+                            Name = "Valve"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222222"),
+                            Country = "Poland",
+                            Description = "Polish game studio known for story-driven RPGs.",
+                            Name = "CD Projekt Red"
+                        },
+                        new
+                        {
+                            Id = new Guid("12121212-1212-1212-1212-121212121212"),
+                            Country = "USA",
+                            Description = "Independent studio known for stylized action games.",
+                            Name = "Supergiant Games"
+                        },
+                        new
+                        {
+                            Id = new Guid("34343434-3434-3434-3434-343434343434"),
+                            Country = "Sweden",
+                            Description = "Swedish studio behind the sandbox hit Minecraft.",
+                            Name = "Mojang Studios"
+                        });
                 });
 
             modelBuilder.Entity("GameLauncher.DAL.Entities.UserEntity", b =>
@@ -132,6 +312,40 @@ namespace GameLauncher.DAL.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333333"),
+                            Email = "alice.novak@example.com",
+                            FirstName = "Alice",
+                            LastName = "Novak",
+                            Username = "alice.n"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444444"),
+                            Email = "bob.svoboda@example.com",
+                            FirstName = "Bob",
+                            LastName = "Svoboda",
+                            Username = "bob.s"
+                        },
+                        new
+                        {
+                            Id = new Guid("56565656-5656-5656-5656-565656565656"),
+                            Email = "clara.dvorak@example.com",
+                            FirstName = "Clara",
+                            LastName = "Dvorak",
+                            Username = "clara.d"
+                        },
+                        new
+                        {
+                            Id = new Guid("78787878-7878-7878-7878-787878787878"),
+                            Email = "david.marek@example.com",
+                            FirstName = "David",
+                            LastName = "Marek",
+                            Username = "david.m"
+                        });
                 });
 
             modelBuilder.Entity("GameLauncher.DAL.Entities.GameTitleEntity", b =>
@@ -174,11 +388,6 @@ namespace GameLauncher.DAL.Migrations
                     b.Navigation("Library");
                 });
 
-            modelBuilder.Entity("GameLauncher.DAL.Entities.StudioEntity", b =>
-                {
-                    b.Navigation("Games");
-                });
-
             modelBuilder.Entity("GameLauncher.DAL.Entities.GameTitleEntity", b =>
                 {
                     b.Navigation("LibraryGameTitles");
@@ -187,6 +396,11 @@ namespace GameLauncher.DAL.Migrations
             modelBuilder.Entity("GameLauncher.DAL.Entities.LibraryEntity", b =>
                 {
                     b.Navigation("LibraryGameTitles");
+                });
+
+            modelBuilder.Entity("GameLauncher.DAL.Entities.StudioEntity", b =>
+                {
+                    b.Navigation("Games");
                 });
 
             modelBuilder.Entity("GameLauncher.DAL.Entities.UserEntity", b =>
