@@ -76,10 +76,44 @@ public class LibraryFacade
             .ToList();
     }
 
-    public LibraryDetailModel? GetLibraryDetail(Guid id)
+    public LibraryDetailModel? GetLibraryDetail(Guid id, string searchText = "", string sortBy = "")
     {
-        var entity = _repository.Get().FirstOrDefault(e => e.Id == id);
-        return entity == null ? null : _mapper.MapToDetailModel(entity);
+        var libraryEntity = _repository.Get().FirstOrDefault(e => e.Id == id);
+        if (libraryEntity == null) 
+            return null;
+
+        var model = _mapper.MapToDetailModel(libraryEntity);
+
+        var gamesQuery = _repository.Get()
+            .Where(l => l.Id == id)
+            .SelectMany(l => l.LibraryGameTitles)
+            .Select(link => link.GameTitle); 
+
+        if (!string.IsNullOrWhiteSpace(searchText))
+        {
+            var pattern = $"%{searchText.Trim()}%";
+            gamesQuery = gamesQuery.Where(g => EF.Functions.Like(g.Name, pattern));
+        }
+
+        gamesQuery = sortBy switch
+        {
+            "Name (A-Z)" => gamesQuery.OrderBy(g => g.Name),
+            "Name (Z-A)" => gamesQuery.OrderByDescending(g => g.Name),
+            "PEGI (Low-High)" or "PEGI (High-Low)" => gamesQuery.OrderBy(g => g.Name),
+            _ => gamesQuery.OrderBy(g => g.Name)
+        };
+
+        var filteredGames = gamesQuery
+            .Select(g => new GameTitleListModel
+            {
+                Id = g.Id,
+                Name = g.Name,
+                StudioName = g.Studio != null ? g.Studio.Name : null, 
+                Category = g.Category
+            })
+            .ToList(); 
+
+        return model with { Games = filteredGames };
     }
 
     public LibraryDetailModel Create(LibraryDetailModel model)
