@@ -1,6 +1,9 @@
 <Project>
-    <PropertyGroup>
+    <PropertyGroup Condition="'$(TargetFrameworks)' == ''">
         <TargetFramework>net10.0</TargetFramework>
+    </PropertyGroup>
+
+    <PropertyGroup>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
